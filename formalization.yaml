@@ -6,8 +6,8 @@ project:
   description: >-
     A Lean 4 proof, without Mathlib, that there is a tournament of order 204 whose
     Banks, Slater, Copeland, bipartisan, and Markov sets are nonempty and pairwise
-    disjoint. To our knowledge this is the first explicit example. It extends an
-    order-177 tournament that separates the first four. Minimality is not claimed.
+    disjoint. To our knowledge this is the first explicit example. An
+    earlier order-177 tournament separates the first four. Minimality is not claimed.
   authors:
     - "0xAttrition"
   license: "MIT"
