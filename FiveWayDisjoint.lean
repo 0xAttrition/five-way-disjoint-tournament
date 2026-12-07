@@ -13,8 +13,7 @@ public section
 /-!
 # Main Theorem: Order-204 Tournament with Mutually Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets
 
-Zero-`sorry`, zero-`native_decide`, zero-Mathlib Lean 4.36.0 proof of
-`FiveWayDisjoint.exists_five_way_disjoint_tournament_order_204`.
+Proof of `FiveWayDisjoint.exists_five_way_disjoint_tournament_order_204`.
 -/
 
 namespace FiveWayDisjoint

@@ -11,11 +11,10 @@ public section
 # Modular Slater Collapse & Uniqueness of Slater Winner `{0}` for `T204`
 
 Proves:
-1. `upsets_ord0`: `upsets T204 ord0 = 37` (with `ord0.pos 0 = 0`).
-2. `upsets_ge_37`: every `ord : LinearOrder 204` has `37 ≤ upsets T204 ord`.
-3. `upsets_ge_38_of_top_ne_zero`: every `ord : LinearOrder 204` whose first vertex is `v ≠ 0`
-   has `38 ≤ upsets T204 ord`.
-4. `slater_unique`: `InSlater T204 (by decide) v ↔ v = 0`.
+1. Moving each block together never adds upsets and keeps the block of the first vertex in front.
+2. For contiguous orders, the upsets are 4578 or more between blocks (4579 or more if block 0 is
+   not first) plus the upsets inside blocks, whose minimum does not depend on the block order.
+3. `slater_unique`: the Slater set of `T204` is `{0}`.
 -/
 
 namespace FiveWayDisjoint
@@ -506,7 +505,7 @@ private theorem inter_upsets_eq_weighted (ord : SLO 204) (hall : ∀ j : Fin 12,
   simp only [hbit j, Bool.true_and]
   cases ((quotientSLO ord).lt i j && Q12.beats j i) <;> simp
 
-/-! ## Part 6: Exact Intra-Block Minimum via Classical.choice (Cancels Out!) -/
+/-! ## Part 6: Exact Intra-Block Minimum via Classical.choice -/
 
 private def blockIntraUpsets (ord : SLO 204) (k : Fin 12) : Nat :=
   sumFin204 fun u => sumFin204 fun v =>

@@ -145,7 +145,7 @@ theorem nash_zero_of_neg_payoff {n : Nat} (T : Tournament n) (wStar w : Fin n �
     exact Int.mul_nonpos_of_nonneg_of_nonpos hwx hpx
   have hL_ge : 0 ≤ ((List.finRange n).map fun u => Int.ofNat (w u) * payoff T wStar u).sum := by
     omega
-  -- If w v > 0, then w v * payoff T wStar v < 0, forcing LHS < 0, contradiction!
+  -- If w v > 0, then w v * payoff T wStar v < 0, forcing LHS < 0, contradiction.
   by_cases hwv : w v = 0
   · exact hwv
   · have hpos : (0 : Int) < Int.ofNat (w v) := Int.ofNat_lt.mpr (Nat.pos_of_ne_zero hwv)

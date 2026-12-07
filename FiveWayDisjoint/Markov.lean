@@ -14,7 +14,7 @@ Proves:
 2. `stronglyConnected_T204`: every vertex reaches every vertex in 3 steps via `Q12`.
 3. Maximum Ratio Principle: any stationary distribution of a strongly connected tournament is
    proportional to `piStar`, yielding `markov_unique : InMarkov T204 v ↔ v = ⟨110, by decide⟩`.
-4. `inUncovered_of_inMarkov`: for ANY strict tournament `T`, `InMarkov T v → InUncovered T v`.
+4. `inUncovered_of_inMarkov`: for any strict tournament `T`, `InMarkov T v → InUncovered T v`.
 -/
 
 namespace FiveWayDisjoint
@@ -186,7 +186,7 @@ private theorem inDegree_T204_eq (u : Fin 204) :
   rw [hsplit, sum_map_add, sum_map_single_fin12]
   rfl
 
--- Fast per-block verification of stationary balance!
+-- Stationary balance, block by block.
 private def checkBlockBalance (i : Fin 12) : Bool :=
   let qi := qInflow i
   let qd := qInWeight i

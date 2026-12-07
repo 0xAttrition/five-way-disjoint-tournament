@@ -4,12 +4,10 @@ version: "v0.4"
 project:
   name: "Order-204 Tournament with Mutually Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets"
   description: >-
-    A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a
-    strict tournament of order 204 whose five classic non-nested tournament solutions
-    (Banks, Slater, Copeland, Bipartisan, and Markov) are all nonempty and mutually
-    pairwise disjoint, with the Markov set contained in the Uncovered set
-    (CO = {1}, SL = {0}, MA = {110}, BP = 27 vertices in three 36-vertex blocks,
-    and BA nonempty and disjoint from all four).
+    A Lean 4 proof, without Mathlib, that there is a tournament of order 204 whose
+    Banks, Slater, Copeland, bipartisan, and Markov sets are nonempty and pairwise
+    disjoint. To our knowledge this is the first explicit example. It extends an
+    order-177 tournament that separates the first four. Minimality is not claimed.
   authors:
     - "0xAttrition"
   license: "MIT"
@@ -21,12 +19,19 @@ classification:
   msc2020: ["91B14", "05C20"]
 
 sources:
-  - title: "An order-204 tournament with mutually pairwise-disjoint Banks, Slater, Copeland, Bipartisan, and Markov sets"
+  - title: "A 204-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets"
     authors:
       - "0xAttrition"
     type: "original-proof"
     relationship: "other"
-    note: "Original modular construction (12-vertex quotient with weights [1, 1, 36, 36, 36, 1, 31, 27, 1, 1, 1, 32] embedding three copies of the Brandt-Grundbacher 36-vertex tournament) and complete Lean 4 proof."
+    note: "Original modular construction (12-vertex quotient with weights [1, 1, 36, 36, 36, 1, 31, 27, 1, 1, 1, 32] embedding three copies of the Brandt-Grundbacher 36-vertex tournament) and Lean 4 proof."
+  - title: "A 177-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, and Bipartisan Sets"
+    authors:
+      - "0xAttrition"
+    id: "doi:10.5281/zenodo.24912572"
+    type: "article"
+    relationship: "background"
+    note: "Separates the first four sets with the same kind of construction."
   - title: "The Banks Set and the Bipartisan Set May Be Disjoint"
     authors:
       - "Felix Brandt"
@@ -130,11 +135,11 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Independent exact rational/MILP verification and 3-kernel Comparator check (Lean, nanoda_bin, con-ron)"
+    - "Claude Opus 5.5"
   notes: >-
-    Definitions, axioms, leanchecker/nanoda_bin/con-ron output, and independent
-    exact rational verification of the explicit 204x204 adjacency matrix were checked
-    against the formal Lean 4 proof.
+    Rebuilt the Lean proof, checked the definitions and axioms, and recomputed all
+    five sets in Python from the 204x204 matrix exported from Lean. The Slater set
+    was recomputed on the 12 blocks.
 
 alignment:
   namespace: "FiveWayDisjoint"

@@ -8,7 +8,7 @@ public import FiveWayDisjoint.Data
 /-!
 # Verified Held-Karp DP Lower Bound for Weighted Slater on `(Q12, w12)`
 
-Pure Lean 4 kernel verification (zero `sorry`, zero `native_decide`):
+Checked by the Lean kernel with `decide`:
 1. `weightedUpsets_ge_4578`: every strict linear ordering of `Q12` has weighted upsets `≥ 4578`.
 2. `weightedUpsets_ge_4579_of_first_ne_zero`: every strict linear ordering of `Q12` whose first
    element is `k ≠ 0` has weighted upsets `≥ 4579`.
@@ -84,7 +84,7 @@ def checkDPRange (base : Nat) : Nat → Bool
   | 0 => true
   | cnt + 1 => checkDPMask base && checkDPRange (base + 1) cnt
 
--- Verify all 4095 nonempty masks in 16 chunks (pure kernel `decide`, zero `native_decide`)!
+-- Verify all 4095 nonempty masks in 16 chunks.
 private theorem dp_chunk_0  : checkDPRange 1    127 = true := by decide
 private theorem dp_chunk_1  : checkDPRange 128  128 = true := by decide
 private theorem dp_chunk_2  : checkDPRange 256  128 = true := by decide

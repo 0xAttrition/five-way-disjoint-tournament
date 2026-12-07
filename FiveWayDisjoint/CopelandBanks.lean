@@ -240,7 +240,7 @@ theorem copeland_nonempty : ∃ v : Fin 204, InCopeland T204 v :=
 
 private def maskHas (mask : Nat) (x : Fin 12) : Bool := mask.testBit x.val
 
-/-- Check via exhaustive 11-bit scan that vertex `b ∈ {0, 1}` is NOT in `BA(Q12)`:
+/-- Check via exhaustive 11-bit scan that vertex `b ∈ {0, 1}` is not in `BA(Q12)`:
     every transitive subset of `Q12` topped by `b` has a common dominator in `Q12`. -/
 private def q12IsTransMask (mask : Nat) : Bool :=
   (List.finRange 12).all fun a =>
@@ -501,7 +501,7 @@ private theorem not_banks_of_q12 (v : Fin 204) (hchk : checkQ12All16 (blockOf v)
     have htbc : T204.beats xb xc = true := by rw [T204_modular xb xc hne_bc]; exact hbc
     have htac := hmax.1 xa xb xc hxa hxb hxc htab htbc
     by_cases hne_ac : blockOf xa = blockOf xc
-    · -- Impossible: xa -> xb -> xc -> xa in Q12? No, blockOf xa = blockOf xc means Q12.beats a b and Q12.beats b a!
+    · -- Impossible: blockOf xa = blockOf xc means Q12.beats a b and Q12.beats b a.
       rw [← hne_ac] at hbc
       have := Q12.complete_asym (blockOf xa) (blockOf xb) hne_ab
       rw [hab, hbc] at this; exact absurd this (by decide)
@@ -548,11 +548,11 @@ private theorem bgRowMask_testBit (u v : Fin 36) :
     (bgRowMask u).testBit v.val = BG36.beats u v := by
   revert u v; decide
 
-/-- Sound pruned DFS checking that NO transitive subset inside `cand` can kill all dominators in `doms`. -/
+/-- Pruned DFS checking that no transitive subset inside `cand` can kill all dominators in `doms`. -/
 private def bgNoWitnessDFS (fuel : Nat) (cand doms : Nat) : Bool :=
   if doms == 0 then false
   else
-    -- Fast sound pruning: if ANY single w in `doms` beats ALL of `cand`, then w dominates every subset of `cand`!
+    -- Pruning: if a single w in `doms` beats all of `cand`, then w dominates every subset of `cand`.
     if (List.finRange 36).any (fun w => doms.testBit w.val && ((cand &&& bgRowMask w) == cand)) then true
     else
       match fuel with
