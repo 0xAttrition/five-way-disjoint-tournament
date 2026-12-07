@@ -22,6 +22,7 @@ sources:
   - title: "A 204-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets"
     authors:
       - "0xAttrition"
+    id: "doi:10.5281/zenodo.24946993"
     type: "original-proof"
     relationship: "other"
     note: "Original modular construction (12-vertex quotient with weights [1, 1, 36, 36, 36, 1, 31, 27, 1, 1, 1, 32] embedding three copies of the Brandt-Grundbacher 36-vertex tournament) and Lean 4 proof."

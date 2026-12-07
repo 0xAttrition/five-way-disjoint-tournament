@@ -1,5 +1,7 @@
 # The 204-vertex five-way tournament
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24946993.svg)](https://doi.org/10.5281/zenodo.24946993)
+
 0xAttrition, 2026
 
 A 204-vertex tournament with disjoint Banks, Slater, Copeland, bipartisan and Markov sets.
@@ -80,3 +82,18 @@ The search and the Lean proof were done with AI (Gemini 4 Neon), and audited wit
 - O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137–143.
 - F. Brandt, F. Fischer. PageRank as a weak tournament solution. WINE 2007, 300–305.
 - F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare 66 (2026), 349–355.
+
+## Citation
+
+```bibtex
+@misc{0xAttrition2026fiveway,
+  author    = {0xAttrition},
+  title     = {A 204-Vertex Tournament with Pairwise Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.24946993},
+  url       = {https://doi.org/10.5281/zenodo.24946993}
+}
+```
