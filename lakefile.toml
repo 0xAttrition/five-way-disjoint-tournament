@@ -1,0 +1,14 @@
+name = "five-way-disjoint-tournament"
+version = "0.1.0"
+defaultTargets = ["FiveWayDisjoint", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "FiveWayDisjoint"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
